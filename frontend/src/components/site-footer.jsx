@@ -104,7 +104,7 @@ function MagneticWrap({ children }) {
       onMouseMove={handleMove}
       onMouseLeave={() => setOffset({ x: 0, y: 0 })}
       style={{
-        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+        transform: 'translate3d(' + offset.x + 'px, ' + offset.y + 'px, 0)',
       }}
       className="inline-block will-change-transform transition-transform duration-300 ease-out"
     >
