@@ -1,4 +1,3 @@
-
 import { ArrowRight, ArrowUpRight, Check, CheckCircle2, Clock, MapPin, Search, Upload, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -23,6 +22,15 @@ const initialForm = {
   resume: null,
 }
 
+function formatOptionLabel(value) {
+  return String(value ?? '')
+    .trim()
+    .split(/[_\s-]+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join('-')
+}
+
 function normalizeRole(role) {
   const requirements = Array.isArray(role.requirements)
     ? role.requirements
@@ -33,9 +41,9 @@ function normalizeRole(role) {
   return {
     id: role.id,
     title: role.title || 'Untitled position',
-    status: role.employment_type || 'Open role',
-    employment_type: role.employment_type || 'Not specified',
-    work_mode: role.work_mode || 'Not specified',
+    status: formatOptionLabel(role.employment_type || 'Open role'),
+    employment_type: formatOptionLabel(role.employment_type || 'Not specified'),
+    work_mode: formatOptionLabel(role.work_mode || 'Not specified'),
     location: role.location || 'Not specified',
     department: role.department || 'General',
     overview: role.description || '',
@@ -659,7 +667,7 @@ export default function CareersPage({ companySlug, companyName }) {
             <option value="">All modes</option>
             {workModes.map((mode) => (
               <option key={mode} value={mode}>
-                {mode}
+                {formatOptionLabel(mode)}
               </option>
             ))}
           </select>
