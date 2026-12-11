@@ -1,4 +1,3 @@
-```jsx
 import { ArrowRight, ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -343,7 +342,7 @@ export function SiteFooter() {
   }
 
   const revealCol = (delayMs) => ({
-    transitionDelay: inView ? `${delayMs}ms` : '0ms',
+    transitionDelay: inView ? delayMs + 'ms' : '0ms',
   })
 
   return (
@@ -403,10 +402,10 @@ export function SiteFooter() {
               <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
                 {TAGLINE_WORDS.map((word, idx) => (
                   <span
-                    key={`${word}-${idx}`}
+                    key={word + '-' + idx}
                     style={{
                       transitionDelay: inView
-                        ? `${120 + idx * 45}ms`
+                        ? 120 + idx * 45 + 'ms'
                         : '0ms',
                     }}
                     className={cn(
@@ -441,7 +440,7 @@ export function SiteFooter() {
                 {services.map((service) => (
                   <Link
                     key={service.slug}
-                    to={`/services/${service.slug}`}
+                    to={'/services/' + service.slug}
                     className="group relative inline-flex w-fit items-center gap-1 whitespace-nowrap text-foreground/85 transition-all duration-300 hover:translate-x-1 hover:text-foreground"
                   >
                     <span>{service.name}</span>
@@ -601,7 +600,7 @@ export function SiteFooter() {
           className="flex h-24 justify-center overflow-hidden pb-6 md:h-36"
         >
           <span
-            key={logoInView ? `logo-active-${logoCycle}` : 'logo-idle'}
+            key={logoInView ? 'logo-active-' + logoCycle : 'logo-idle'}
             className={cn(
               'flex items-center justify-center will-change-transform',
               logoInView ? 'animate-footer-logo-wipe' : 'opacity-0',
@@ -626,4 +625,3 @@ export function SiteFooter() {
     </>
   )
 }
-```
