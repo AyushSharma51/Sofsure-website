@@ -1,4 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
+
 import RootLayout from '@/layouts/root-layout'
 import AboutPage from '@/pages/about'
 import CareersPage from '@/pages/careers'
@@ -14,20 +16,24 @@ import TermsPage from '@/pages/terms'
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<RootLayout />}>
-        <Route index element={<HomePage />} />
-        <Route path="about" element={<AboutPage />} />
-        <Route path="careers" element={<CareersPage />} />
-        <Route path="contact" element={<ContactPage />} />
-        <Route path="insights" element={<InsightsPage />} />
-        <Route path="privacy" element={<PrivacyPage />} />
-        <Route path="services" element={<ServicesPage />} />
-        <Route path="services/:slug" element={<ServicePage />} />
-        <Route path="technology" element={<TechnologyPage />} />
-        <Route path="terms" element={<TermsPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
+    <>
+      <Routes>
+        <Route element={<RootLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="careers" element={<CareersPage />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="insights" element={<InsightsPage />} />
+          <Route path="privacy" element={<PrivacyPage />} />
+          <Route path="services" element={<ServicesPage />} />
+          <Route path="services/:slug" element={<ServicePage />} />
+          <Route path="technology" element={<TechnologyPage />} />
+          <Route path="terms" element={<TermsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+
+      <Analytics />
+    </>
   )
 }
