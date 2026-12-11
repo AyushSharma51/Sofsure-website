@@ -168,6 +168,7 @@ export function Why() {
       <Reveal>
         <SectionHeading label="Why Sofsure" title="A focused AI and technology company, not a generic agency" />
       </Reveal>
+
       <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {reasons.map((reason, index) => (
           <li key={reason.title}>
@@ -175,7 +176,6 @@ export function Why() {
               delay={(index % 3) * 100}
               className="flex h-full flex-col gap-3 rounded-2xl border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
             >
-              <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
               <h3 className="text-xl font-medium tracking-tight">{reason.title}</h3>
               <p className="leading-relaxed text-muted-foreground">{reason.text}</p>
             </Reveal>

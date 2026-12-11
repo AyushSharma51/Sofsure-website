@@ -13,17 +13,14 @@ const metadata = {
 
 const model = [
   {
-    step: '01',
     title: 'Build',
     text: 'Custom AI and software solutions for a specific organization and problem.',
   },
   {
-    step: '02',
     title: 'Productize',
     text: 'Reusable enterprise platforms developed for recurring needs.',
   },
   {
-    step: '03',
     title: 'Apply',
     text: 'Technology applied to defined industry problems, with context.',
   },
