@@ -7,13 +7,14 @@ import { navLinks, services } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const headerLinks = navLinks.filter((link) => link.href !== '/contact' && link.href !== '/')
-const mobileCompanyLinks = navLinks.filter((link) => link.href !== '/')
+
 
 export function SiteHeader() {
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [mega, setMega] = useState(false)
   const [mobile, setMobile] = useState(false)
+  const [servicesOpen, setServicesOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -175,44 +176,51 @@ export function SiteHeader() {
         className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t bg-background/95 text-foreground backdrop-blur-xl lg:hidden"
       >
         <nav aria-label="Mobile" className="flex flex-col gap-1 px-6 py-6">
-          <p className="px-2 pb-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">Services</p>
-          <Link
-            to="/services"
-            onClick={close}
-            className="flex items-center gap-3 rounded-lg px-2 py-3 text-xl font-medium hover:bg-muted"
-          >
-            All Services
-          </Link>
-          {services.map((service) => (
-            <Link
-              key={service.slug}
-              to={`/services/${service.slug}`}
-              onClick={close}
-              className="flex items-center gap-3 rounded-lg px-2 py-3 text-xl hover:bg-muted"
-            >
-              <ServiceIcon slug={service.slug} tone={service.tone} />
-              {service.name}
-            </Link>
-          ))}
-          <p className="px-2 pb-1 pt-5 font-mono text-xs uppercase tracking-widest text-muted-foreground">Company</p>
-          <Link
-            to="/"
-            onClick={close}
-            className="flex items-center gap-3 rounded-lg px-2 py-3 text-xl hover:bg-muted"
-          >
+          {/* Home */}
+          <Link to="/" onClick={close} className="flex items-center gap-3 rounded-lg px-2 py-3 text-xl hover:bg-muted">
             <Home className="size-5 shrink-0" aria-hidden="true" />
             <span>Home</span>
           </Link>
-          {mobileCompanyLinks.map((link) => (
-            <Link
-              key={link.href}
-              to={link.href}
-              onClick={close}
-              className="rounded-lg px-2 py-3 text-xl hover:bg-muted"
-            >
-              {link.label}
-            </Link>
-          ))}
+
+          {/* About */}
+          <Link to="/about" onClick={close} className="rounded-lg px-2 py-3 text-xl hover:bg-muted">
+            About
+          </Link>
+
+          {/* Services group */}
+          <button
+            type="button"
+            aria-expanded={servicesOpen}
+            onClick={() => setServicesOpen((open) => !open)}
+            className="flex items-center justify-between rounded-lg px-2 py-3 text-xl font-medium hover:bg-muted"
+          >
+            Services
+            <ChevronDown className={cn('size-5 transition-transform', servicesOpen && 'rotate-180')} />
+          </button>
+          {servicesOpen && (
+            <div className="flex flex-col gap-1 pl-2">
+              <Link to="/services" onClick={close} className="rounded-lg px-2 py-3 text-lg font-medium hover:bg-muted">
+                All Services
+              </Link>
+              {services.map((service) => (
+                <Link
+                  key={service.slug}
+                  to={`/services/${service.slug}`}
+                  onClick={close}
+                  className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-lg hover:bg-muted"
+                >
+                  <ServiceIcon slug={service.slug} tone={service.tone} />
+                  {service.name}
+                </Link>
+              ))}
+            </div>
+          )}
+
+          {/* Remaining links in order */}
+          <Link to="/technology" onClick={close} className="rounded-lg px-2 py-3 text-xl hover:bg-muted">Technology</Link>
+          <Link to="/insights" onClick={close} className="rounded-lg px-2 py-3 text-xl hover:bg-muted">Insights</Link>
+          <Link to="/careers" onClick={close} className="rounded-lg px-2 py-3 text-xl hover:bg-muted">Careers</Link>
+          <Link to="/contact" onClick={close} className="rounded-lg px-2 py-3 text-xl hover:bg-muted">Contact</Link>
         </nav>
       </div>
     </header>
